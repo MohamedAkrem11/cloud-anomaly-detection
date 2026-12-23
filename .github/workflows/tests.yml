@@ -1,0 +1,21 @@
+# Name shown in the "Actions" tab on GitHub
+name: Tests
+
+# Run on every push and every pull request
+on: [push, pull_request]
+
+jobs:
+  test:
+    # GitHub lends a fresh Linux computer
+    runs-on: ubuntu-latest
+    steps:
+      # Download your repository onto that computer
+      - uses: actions/checkout@v4
+      # Install Python
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Install the project libraries
+      - run: pip install -r requirements.txt -r requirements-api.txt
+      # Run all the tests (they use made-up data, not your CSV)
+      - run: python -m pytest -q
