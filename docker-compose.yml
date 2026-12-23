@@ -1,0 +1,7 @@
+services:
+  notebook:
+    build: .
+    ports:
+      - "127.0.0.1:8888:8888"   # reachable from this computer only
+    volumes:
+      - .:/app

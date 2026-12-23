@@ -1,0 +1,6 @@
+.venv
+.git
+*.csv
+data/processed
+models
+__pycache__

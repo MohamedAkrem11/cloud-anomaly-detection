@@ -1,0 +1,14 @@
+column,dtype,missing,missing_pct,infinite,negative,unique,top_value_pct
+vm_id,str,27975,10.08,0,0,249595,0.0
+timestamp,str,0,0.0,0,0,44552,0.01
+cpu_usage,float64,27440,9.89,0,0,250128,0.0
+memory_usage,float64,27795,10.01,0,0,249774,0.0
+network_traffic,float64,27845,10.03,0,0,249724,0.0
+power_consumption,float64,27552,9.93,0,0,250010,0.0
+num_executed_instructions,float64,27933,10.06,0,0,10000,0.02
+execution_time,float64,27610,9.95,0,0,249957,0.0
+energy_efficiency,float64,27954,10.07,0,0,249591,0.0
+task_type,str,27990,10.08,0,0,3,33.46
+task_priority,str,27896,10.05,0,0,3,33.39
+task_status,str,27949,10.07,0,0,3,33.47
+Anomaly status,int64,0,0.0,0,0,2,94.0

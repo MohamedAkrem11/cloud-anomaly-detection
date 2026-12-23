@@ -1,0 +1,8 @@
+,iqr_count,iqr_pct,zscore_count,zscore_pct,modified_z_count,modified_z_pct
+cpu_usage,0,0.0,0,0.0,0,0.0
+memory_usage,0,0.0,0,0.0,0,0.0
+network_traffic,0,0.0,0,0.0,0,0.0
+power_consumption,0,0.0,0,0.0,0,0.0
+num_executed_instructions,0,0.0,0,0.0,0,0.0
+execution_time,0,0.0,0,0.0,0,0.0
+energy_efficiency,0,0.0,0,0.0,0,0.0

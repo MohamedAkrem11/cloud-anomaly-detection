@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+*.csv
+!reports/*.csv
+reports/top_anomalies.csv
+data/processed/*
+!data/processed/.gitkeep
+!data/README.md
+models/*
+!models/.gitkeep
