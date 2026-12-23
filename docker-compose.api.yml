@@ -5,7 +5,3 @@ services:
       dockerfile: Dockerfile.api
     ports:
       - "127.0.0.1:8000:8000"   # reachable from your computer only
-    volumes:
-      # give the container your trained model files, read-only
-      - ./models:/app/models:ro
-      - ./data/processed:/app/data/processed:ro

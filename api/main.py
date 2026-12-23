@@ -25,19 +25,13 @@ class Record(BaseModel):
 
 
 def load_artifacts():
-    """Return the preprocessor, the model and the raw training table."""
+    """Return the preprocessor, the model and one example training row."""
     try:
-        # the fitted cleaning, encoding and scaling steps
-        pre = joblib.load(config.MODELS_DIR / "preprocessor.joblib")
-        # one of the trained detectors, picked by its name
-        model = joblib.load(config.MODELS_DIR / "detectors.joblib")["isolation_forest"]
-        # training rows, used to know the expected columns and their types
-        train = joblib.load(config.PROCESSED_DIR / "split.joblib")["X_train_raw"]
+        # the small file created by export_model.py
+        return joblib.load(config.ROOT / "deploy" / "model_bundle.joblib")
     except FileNotFoundError:
         # 503 means "service not ready"
-        raise HTTPException(503, "Model files missing. Run: python run_pipeline.py")
-    # give the three objects back to the caller
-    return pre, model, train
+        raise HTTPException(503, "Model file missing. Run: python export_model.py")
 
 
 # runs when someone opens /health

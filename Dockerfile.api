@@ -1,5 +1,5 @@
 # Start from a small Linux image with Python (match your "python --version")
-FROM python:3.15-slim
+FROM python:3.12-slim
 # All following steps happen inside /app
 WORKDIR /app
 # Copy the library lists first, so Docker can reuse this step later
@@ -9,7 +9,9 @@ RUN pip install --no-cache-dir -r requirements.txt -r requirements-api.txt -c co
 # Copy the project code
 COPY src ./src
 COPY api ./api
+# Copy the small model file
+COPY deploy ./deploy
 # The API listens on port 8000
 EXPOSE 8000
-# Start the API when the container starts
-CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Start the API; the host may choose the port through PORT, otherwise 8000
+CMD uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000}
