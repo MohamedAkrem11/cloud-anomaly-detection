@@ -10,7 +10,7 @@ Abnormal resource behaviour can indicate faults, misconfiguration or abuse. Anom
 Assess data quality, study outliers, build leakage-safe preprocessing, compare detectors and interpret the most unusual records.
 
 ## Dataset
-`Cloud_Anomaly_Dataset.csv`, supplied by the project owner. Source and licence: to be documented before publication. Columns are inspected at run time; the label column is set in `src/config.py`.
+`Cloud_Anomaly_Dataset.csv`, supplied by the project owner. Source and licence: [to be documented before publication](https://www.kaggle.com/datasets/sandhyapeesara/cloud-anomaly-data). Columns are inspected at run time; the label column is set in `src/config.py`.
 
 ## Structure
 ```
@@ -68,6 +68,20 @@ docker compose build
 docker compose up
 ```
 Open the `http://127.0.0.1:8888/lab?token=...` address printed in the terminal. Tests: `docker compose run --rm notebook pytest -q`.
+
+## Live API
+Interactive documentation: https://cloud-anomaly-detection-dbzv.onrender.com/docs
+(free hosting, so the first request can take about a minute)
+
+- `GET /health`: service status
+- `GET /example`: a sample request body
+- `POST /predict`: anomaly score and flag for one record
+
+Run locally: `docker compose -f docker-compose.api.yml up --build`
+
+Monitoring: each prediction is logged with its score, result and duration. Drift monitoring is not implemented.
+
+This is a portfolio demo. The unsupervised model performs close to chance and is not suitable for operational use.
 
 ## Limitations
 No dataset provenance metadata, a random rather than time-based split, sampled fitting for LOF and One-Class SVM, and an assumed contamination rate.

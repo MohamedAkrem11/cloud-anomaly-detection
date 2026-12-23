@@ -2,6 +2,11 @@
 # json converts text into Python dictionaries
 import json
 
+# logging writes messages that you can read in the server logs
+import logging
+# time measures how long a prediction takes
+import time
+
 # joblib loads the Python objects saved by run_pipeline.py
 import joblib
 # pandas holds the record as a table, e.g. one row with a cpu_usage column
@@ -13,6 +18,9 @@ from pydantic import BaseModel
 
 # config knows where the project folders are
 from src import config
+
+# reuse the web server's logger, so messages appear next to its own
+log = logging.getLogger("uvicorn.error")
 
 # create the application; the title appears on the documentation page
 app = FastAPI(title="Cloud Anomaly Detection API")
@@ -55,6 +63,8 @@ def example():
 # runs when a record is sent to /predict
 @app.post("/predict")
 def predict(record: Record):
+    # start the stopwatch
+    start = time.perf_counter()
     pre, model, train = load_artifacts()
     # list the expected columns that the caller did not send
     missing = [c for c in train.columns if c not in record.features]
@@ -70,5 +80,8 @@ def predict(record: Record):
         # e.g. the text "abc" sent where a number is expected
         raise HTTPException(422, f"Invalid value: {error}")
     # a higher score means more unusual; above the threshold means anomaly
-    return {"anomaly_score": score, "threshold": model.threshold_,
-            "is_anomaly": score > model.threshold_}
+    flagged = score > model.threshold_
+    # write one line per prediction, e.g. "score=0.53 anomaly=False ms=21.4"
+    log.info("prediction score=%.4f anomaly=%s ms=%.1f",
+             score, flagged, 1000 * (time.perf_counter() - start))
+    return {"anomaly_score": score, "threshold": model.threshold_, "is_anomaly": flagged}
